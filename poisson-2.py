@@ -46,9 +46,9 @@ def error_scaled(params, mu, shift1, shift2, x_region, y_region):
     return np.mean((y_region - fitted / total_counts) ** 2)  
 
 # Grid search: optimizing s1 and s2 for each combination
-mu_range = np.arange(2.0, 6.0, 0.1)  
-shift1_range = np.arange(5.0, 15.0, 0.5)  
-shift2_range = np.arange(15.0, 25.0, 0.5)  
+mu_range = np.arange(0.0, 6.0, 0.1)  
+shift1_range = np.arange(7.0, 13.0, 0.5)  
+shift2_range = np.arange(16.0, 22.0, 0.5)  
 best_mu = None
 best_shift1 = None
 best_shift2 = None

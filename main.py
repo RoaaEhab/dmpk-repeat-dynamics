@@ -3,7 +3,7 @@ import numpy as np
 from scipy.stats import linregress
 import json
 from scipy.optimize import minimize_scalar
-import model
+import exponential
 # Load the data
 df = pd.read_csv("venv/gnomAD_STR_genotypes__2025_03_17.tsv.gz", sep="\t")
 
@@ -111,7 +111,7 @@ print(f"R-squared: {r2_combined_from_first}")
 
 
 # Use model functions to get best slope
-result_opt = minimize_scalar(lambda s: model.Error(s, frequencies), bounds=(-1, 0), method='bounded')
+result_opt = minimize_scalar(lambda s: exponential.Error(s, frequencies), bounds=(-1, 0), method='bounded')
 best_slope = result_opt.x
 min_error = result_opt.fun
 print(f"Best slope from optimization: {best_slope}")
@@ -125,7 +125,7 @@ print(f"Minimum MSE: {min_error}")
 #     print(f"Slope {s}: MSE = {m}")
 
 # Expected frequencies with best slope for 12-40 CTG
-expected_freq_best = model.ModelExpectation(best_slope, frequencies, x=np.arange(12, 41))
+expected_freq_best = exponential.ModelExpectation(best_slope, frequencies, x=np.arange(12, 41))
 
 # Update third decay prediction using best slope
 y_third_pred_from_best = np.log10(frequencies[12] + 1e-10) + best_slope * (x_third - 12)
